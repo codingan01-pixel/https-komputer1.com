@@ -1,0 +1,208 @@
+<!doctype html>
+
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mockup Layar Komputer dengan Aplikasi, Video & Wallpaper</title>
+  <style>
+    :root{
+      --bg: #ececec;
+      --bezel: #2b2b2b;
+      --screen: #000000;
+    }html,body{height:100%;margin:0;font-family:Inter, Roboto, system-ui, sans-serif;background:var(--bg);display:flex;align-items:center;justify-content:center}
+
+.stage{width:100%;max-width:1100px;padding:40px;box-sizing:border-box}
+
+.monitor{
+  margin:0 auto;
+  width:900px;
+  max-width:92vw;
+  aspect-ratio: 16/9;
+  background:linear-gradient(180deg,#2f2f2f 0%, #262626 100%);
+  border-radius:20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.02);
+  position:relative;
+  padding:30px;
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.screen{
+  width:100%;
+  height:100%;
+  background:var(--screen);
+  border-radius:6px;
+  overflow:hidden;
+  box-shadow: inset 0 0 80px rgba(0,0,0,0.6);
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  box-sizing:border-box;
+}
+
+/* Wallpaper */
+.screen img.wallpaper{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:0;
+}
+
+.apps{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  grid-auto-rows: 80px;
+  gap:24px;
+  width:100%;
+  height:100%;
+  justify-items:center;
+  align-items:center;
+}
+
+.app{
+  width:80px;
+  height:80px;
+  border-radius:20px;
+  background:rgba(34,34,34,0.85);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  color:white;
+  font-size:12px;
+  text-align:center;
+  box-shadow:0 4px 10px rgba(0,0,0,0.4);
+  cursor:pointer;
+  transition:transform 0.2s;
+}
+.app:hover{transform:scale(1.1)}
+
+.app-icon{
+  font-size:28px;
+  margin-bottom:6px;
+}
+
+.camera{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:12px;height:12px;background:#111;border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,0.08)}
+.camera::after{content:"";position:absolute;top:3px;left:3px;width:6px;height:6px;background:#2a7fff;border-radius:50%;}
+
+.stand{position:relative;height:40px;margin-top:18px;display:flex;align-items:center;justify-content:center;flex-direction:column;}
+.stand .neck{width:80px;height:18px;background:linear-gradient(#2b2b2b,#1f1f1f);border-radius:6px}
+.stand .foot{width:260px;height:12px;background:linear-gradient(#ddd,#bbb);border-radius:8px;margin-top:8px;box-shadow:0 6px 18px rgba(0,0,0,0.12)}
+
+.controls{max-width:900px;margin:18px auto 0;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.btn{padding:8px 12px;border-radius:8px;background:#fff;border:0;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,0.08)}
+.btn.secondary{background:#f5f5f5}
+
+/* Video Player */
+.video-player{
+  position:absolute;
+  inset:0;
+  background:#000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:2;
+  display:none;
+}
+.video-player video{max-width:100%;max-height:100%}
+.video-player .closeBtn{
+  position:absolute;
+  top:10px;
+  right:10px;
+  background:#fff;
+  border:0;
+  padding:6px 10px;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="monitor" role="img" aria-label="Mockup layar komputer">
+      <div class="camera" aria-hidden></div>
+      <div class="screen" id="screen">
+        <img id="wallpaperImg" class="wallpaper" src="wallpaper.jpg" alt="Wallpaper">
+        <div class="apps">
+          <div class="app" id="openVideo"><div class="app-icon">🎬</div>Video</div>
+          <div class="app"><div class="app-icon">🎮</div>Game</div>
+          <div class="app"><div class="app-icon">🎵</div>Musik</div>
+          <div class="app"><div class="app-icon">🌐</div>Browser</div>
+          <div class="app"><div class="app-icon">📂</div>File</div>
+          <div class="app"><div class="app-icon">✉️</div>Email</div>
+          <div class="app"><div class="app-icon">⚙️</div>Setting</div>
+          <div class="app"><div class="app-icon">📸</div>Kamera</div>
+          <div class="app"><div class="app-icon">🖌️</div>Paint</div>
+          <div class="app"><div class="app-icon">📰</div>Berita</div>
+          <div class="app"><div class="app-icon">📊</div>Office</div>
+          <div class="app"><div class="app-icon">💬</div>Chat</div>
+        </div><!-- Video Player -->
+    <div class="video-player" id="videoPlayer">
+      <button class="closeBtn" id="closeVideo">X</button>
+      <video id="videoEl" controls>
+        <source src="video.mp4" type="video/mp4">
+        Browser anda tidak mendukung video.
+      </video>
+    </div>
+  </div>
+</div>
+
+<div class="stand" aria-hidden>
+  <div class="neck"></div>
+  <div class="foot"></div>
+</div>
+
+<div class="controls">
+  <label class="btn secondary">Pilih Wallpaper
+    <input id="file" type="file" accept="image/*" style="display:none">
+  </label>
+  <button class="btn" id="clearBtn">Hapus Wallpaper</button>
+</div>
+
+  </div>  <script>
+    const file = document.getElementById('file');
+    const wallpaperImg = document.getElementById('wallpaperImg');
+    const clearBtn = document.getElementById('clearBtn');
+
+    // Wallpaper upload
+    file.addEventListener('change', e => {
+      const f = e.target.files[0];
+      if(!f) return;
+      const url = URL.createObjectURL(f);
+      wallpaperImg.src = url;
+    });
+
+    // Reset wallpaper to wallpaper.jpg
+    clearBtn.addEventListener('click', ()=>{
+      wallpaperImg.src = 'wallpaper.jpg';
+    });
+
+    // Video app
+    const openVideo = document.getElementById('openVideo');
+    const videoPlayer = document.getElementById('videoPlayer');
+    const closeVideo = document.getElementById('closeVideo');
+    const videoEl = document.getElementById('videoEl');
+
+    openVideo.addEventListener('click', ()=>{
+      videoPlayer.style.display = 'flex';
+      videoEl.play();
+    });
+
+    closeVideo.addEventListener('click', ()=>{
+      videoPlayer.style.display = 'none';
+      videoEl.pause();
+      videoEl.currentTime = 0;
+    });
+  </script></body>
+</html>
